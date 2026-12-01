@@ -17,46 +17,112 @@ int main() {
 // h file
 #ifndef TITLEDNAME_H
 #define TITLEDNAME_H
-#include <string>
+
+#include <iostream>
 using namespace std;
 
-class TitledName {
+class Name
+{
 private:
-    string title;
-    string firstName;
+    char* firstName;
     char middleInitial;
-    string lastName;
+    char* lastName;
 
 public:
-    TitledName(string t, string f, char m, string l);
-    TitledName(const TitledName& other);
-    void setTitle(string t);
+   TitledName( const char*,const char*, char, const char*);
+   TitledName(const TitledName&);
     void print() const;
+    void setTitle(const char*);
+
 };
+
 #endif
 
 //imple file
-#include <iostream>
+
 #include "Tname.h"
-using namespace std;
+TitledName::TitledName(const char* f, const char* l, char m, const char* t) : Name(t)
 
-TitledName::TitledName(string t, string f, char m, string l) {
-    title = t;
-    firstName = f;
+{
+    firstName = new char[100];
+    firstName[i] = '\0';
+
     middleInitial = m;
-    lastName = l;
-}
-TitledName::TitledName(const TitledName& other) {
-    title = other.title;
-    firstName = other.firstName;
-    middleInitial = other.middleInitial;
-    lastName = other.lastName;
+
+    lastName = new char[100];
+    i = 0;
+
+    while (l[i] != '\0')
+    {
+        lastName[i] = l[i];
+        i++;
+    }
+    lastName[i] = '\0';
 }
 
-void TitledName::setTitle(string t) {
-    title = t;
-}
+TitledName::TitledName(const TitledName& n) : Name(n)
+{
+    firstName = new char[100];
+    int i = 0;
 
-void TitledName::print() const {
-    cout << title << " " << firstName << " " << middleInitial << ". " << lastName;
+    while (n.firstName[i] != '\0')
+    {
+        firstName[i] = n.firstName[i];
+        i++;
+    }
+    firstName[i] = '\0';
+
+    middleInitial = n.middleInitial;
+
+    lastName = new char[100];
+    i = 0;
+
+    while (n.lastName[i] != '\0')
+    {
+        lastName[i] = n.lastName[i];
+        i++;
+    }
+    lastName[i] = '\0';
+}
+    {
+    firstName = new char[100];
+    int i = 0;
+
+    while (n.firstName[i] != '\0')
+    {
+        firstName[i] = n.firstName[i];
+        i++;
+    }
+    firstName[i] = '\0';
+
+    middleInitial = n.middleInitial;
+
+    lastName = new char[100];
+    i = 0;
+
+    while (n.lastName[i] != '\0')
+    {
+        lastName[i] = n.lastName[i];
+        i++;
+    }
+    lastName[i] = '\0';
+}
+void TitledName::print() const
+{
+    cout << firstName << " " << middleInitial << ". " << lastName;
+}
+void TitledName::setTitle(const char* title)
+{
+    char* newFirstName = new char[100];
+    int i = 0;
+
+    while (title[i] != '\0')
+    {
+        newFirstName[i] = title[i];
+        i++;
+    }
+    newFirstName[i] = '\0';
+
+    delete[] firstName;
+    firstName = newFirstName;
 }
